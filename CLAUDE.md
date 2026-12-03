@@ -8,24 +8,27 @@ PowerShell tooling that generates importable **Decisions v10 form exports (`.dec
 
 ## Commands
 
-These scripts need **Windows PowerShell 5.1** (`powershell.exe`). They use `System.Web.Extensions` (`JavaScriptSerializer`), which .NET Framework has and PowerShell 7 / .NET Core does not.
+These scripts need **Windows PowerShell 5.1** (`powershell.exe`). They use `System.Web.Extensions` (`JavaScriptSerializer`), which .NET Framework has and PowerShell 7 / .NET Core does not. Run commands from the repo root. `README.md` has the user-facing workflow and the full spec reference.
 
 ```powershell
 # Generate a form from a spec, using a v10 export as the control template
-.\New-FormV10.ps1 -Spec .\example-leave-request.json -Template .\template-ApprovalForm.decObj -OutFile .\LeaveRequestForm.decObj
+.\scripts\New-FormV10.ps1 -Spec .\examples\leave-request.json -Template .\templates\ApprovalForm.decObj -OutFile .\output\LeaveRequestForm.decObj
 
-# Structural diff of two exports (ULIDs masked); use it to check generated output against a Studio-made form
-.\Compare-FormV10.ps1 -A .\template-ApprovalForm.decObj -B .\LeaveRequestForm.decObj [-Max 60]
+# Structural diff of two exports (ULIDs masked). Regenerating the example should differ from
+# examples\LeaveRequestForm.decObj only in createdOnDate/modifiedDate; this is the regression check
+.\scripts\Compare-FormV10.ps1 -A .\examples\LeaveRequestForm.decObj -B .\output\LeaveRequestForm.decObj [-Max 60]
 
-# Unpack a .decObj into its raw JsonStorage JSON (recurses into nested stores, extracts PNGs)
-.\Expand-DecObj.ps1 -Path .\LeaveRequestForm.decObj -OutDir .\out
+# Unpack a .decObj into <OutDir>\root\JsonStorage.json (the raw store; nested stores and PNGs are extracted)
+# and <OutDir>\surface.json (the form surface, from the registration's jsonConfigData)
+.\scripts\Expand-DecObj.ps1 -Path .\output\LeaveRequestForm.decObj -OutDir .\output\LeaveRequest
 
-# Print a form's control tree. Input is the *surface* JSON: the registration's `jsonConfigData`
-# string saved to a file, not the JsonStorage file that Expand-DecObj writes
-.\Show-FormTreeV10.ps1 -SurfaceJsonPath .\surface.json
+# Print a form's control tree. Accepts a .decObj or a surface.json
+.\scripts\Show-FormTreeV10.ps1 -Path .\output\LeaveRequestForm.decObj
 ```
 
-The spec format and every field and button option are documented in the comment-based help at the top of `New-FormV10.ps1`. `example-leave-request.json` shows them in use.
+The spec format is documented in the comment-based help at the top of `scripts/New-FormV10.ps1` and in `README.md`.
+
+Scripts resolve relative paths against the PowerShell location (`Resolve-Path` / `GetUnresolvedProviderPathFromPSPath`), not the process directory. Keep doing this when you pass paths to .NET file APIs.
 
 ## .decObj format (layers, outer to inner)
 
@@ -46,7 +49,8 @@ The spec format and every field and button option are documented in the comment-
   - Fields with `input:true` become input declarations. The first one sets `anchorDataName`.
 - PowerShell pitfall noted in the code: assign arrays inside `if` branches, not through an if-expression. An if-expression unrolls a one-item array to a scalar.
 
-## Files
+## Layout
 
-- `template-ApprovalForm.decObj`: a Studio-exported v10 form used as the control template.
-- `LeaveRequestForm.decObj`: output generated from `example-leave-request.json`.
+- `scripts/`: all tools. `templates/`: Studio-exported v10 forms used as control templates. `specs/`: user specs.
+- `examples/`: `leave-request.json` and the `LeaveRequestForm.decObj` generated from it. That output is the reference for the regression check.
+- `output/`: generated and unpacked files. Git ignores this folder.
