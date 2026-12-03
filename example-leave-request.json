@@ -1,0 +1,19 @@
+{
+  "id": "01M8WBE9GPKJNC4E1MZW5FTTF8",
+  "name": "Leave Request Form",
+  "title": "Leave Request",
+  "fieldColumns": 4,
+  "fields": [
+    { "name": "EmployeeName", "label": "Employee Name", "type": "text", "required": true },
+    { "name": "StartDate",    "label": "Start Date",    "type": "text", "required": true },
+    { "name": "EndDate",      "label": "End Date",      "type": "text", "required": true },
+    { "name": "Reason",       "label": "Reason for Leave", "type": "textarea", "columns": 12, "required": true },
+    { "name": "Notes",        "label": "Additional Notes", "type": "textarea", "columns": 12 }
+  ],
+  "buttons": [
+    { "text": "Cancel", "returnsData": false },
+    { "text": "Save Draft", "outcome": "SaveDraft", "style": "secondary", "validate": false },
+    { "text": "Submit", "confirm": "Submit this leave request for approval?" }
+  ],
+  "defaultOutcome": "Submit"
+}
