@@ -31,7 +31,7 @@
   input (form also accepts the value in, default false); columns (1-12); label (default = name).
 
 .EXAMPLE
-  .\New-FormV10.ps1 -Spec .\my-form.json -Template .\ApprovalForm.decObj -OutFile .\MyForm.decObj
+  .\scripts\New-FormV10.ps1 -Spec .\specs\my-form.json -Template .\templates\ApprovalForm.decObj -OutFile .\output\MyForm.decObj
 #>
 param(
     [Parameter(Mandatory)][string]$Spec,
