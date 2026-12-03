@@ -1,0 +1,9 @@
+﻿{
+  "id": "01M8WNPETCR8DKZF1SYQ1M6BMQ",
+  "name": "TestFlowA",
+  "description": "A Test Flow",
+  "outcome": "Done",
+  "steps": [
+    { "type": "createData", "name": "FirstName", "value": "Rosssss" }
+  ]
+}

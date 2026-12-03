@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DecisionsGen.Cli/DecisionsGen.Cli.csproj" />
+    <Project Path="src/DecisionsGen.Core/DecisionsGen.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DecisionsGen.Tests/DecisionsGen.Tests.csproj" />
+  </Folder>
+</Solution>

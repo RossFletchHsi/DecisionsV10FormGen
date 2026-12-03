@@ -1,2 +1,7 @@
 # Generated forms and unpacked exports
 output/
+bin/
+obj/
+*.user
+.vs/
+tools/

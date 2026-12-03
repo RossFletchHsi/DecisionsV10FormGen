@@ -4,53 +4,72 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-PowerShell tooling that generates importable **Decisions v10 form exports (`.decObj`)** from a small JSON spec, plus helpers to inspect and diff `.decObj` files. There is no build, package manager, or test suite. "Testing" means generating a form, diffing it against a Studio-made export, and importing it into Decisions.
+A .NET 8 library, CLI (`decgen`) and xUnit test project that generate importable **Decisions v10 exports (`.decObj`)** from JSON specs: forms, flows and data structures (simple and case). Each generator copies objects out of a Studio-exported template in `templates/` and rewrites IDs, names and references. `README.md` has the user workflow and every spec option.
 
 ## Commands
 
-These scripts need **Windows PowerShell 5.1** (`powershell.exe`). They use `System.Web.Extensions` (`JavaScriptSerializer`), which .NET Framework has and PowerShell 7 / .NET Core does not. Run commands from the repo root. `README.md` has the user-facing workflow and the full spec reference.
+The solution file is `DecisionsGen.slnx`, which needs SDK 9.0.200 or later. Projects target `net8.0`.
 
 ```powershell
-# Generate a form from a spec, using a v10 export as the control template
-.\scripts\New-FormV10.ps1 -Spec .\examples\leave-request.json -Template .\templates\ApprovalForm.decObj -OutFile .\output\LeaveRequestForm.decObj
-
-# Structural diff of two exports (ULIDs masked). Regenerating the example should differ from
-# examples\LeaveRequestForm.decObj only in createdOnDate/modifiedDate; this is the regression check
-.\scripts\Compare-FormV10.ps1 -A .\examples\LeaveRequestForm.decObj -B .\output\LeaveRequestForm.decObj [-Max 60]
-
-# Unpack a .decObj into <OutDir>\root\JsonStorage.json (the raw store; nested stores and PNGs are extracted)
-# and <OutDir>\surface.json (the form surface, from the registration's jsonConfigData)
-.\scripts\Expand-DecObj.ps1 -Path .\output\LeaveRequestForm.decObj -OutDir .\output\LeaveRequest
-
-# Print a form's control tree. Accepts a .decObj or a surface.json
-.\scripts\Show-FormTreeV10.ps1 -Path .\output\LeaveRequestForm.decObj
+dotnet build
+dotnet test
+dotnet test --filter "FullyQualifiedName~DataStructureGeneratorTests"            # one class
+dotnet test --filter "FullyQualifiedName~FormGeneratorTests.RegeneratingTheExample_MatchesTheCommittedOutput"  # one test
+dotnet run --project src/DecisionsGen.Cli -- <form|flow|datastructure|tree|compare|expand> --name value ...
 ```
 
-The spec format is documented in the comment-based help at the top of `scripts/New-FormV10.ps1` and in `README.md`.
+To inspect any export while working, run `decgen expand --path X.decObj --out output/X`. It pretty-prints the store, nested stores and `surface.json`. Don't use PowerShell's `ConvertFrom-Json` for this: Decisions JSON has keys that differ only by case (`StorageOption`/`storageOption`), and that parser rejects them.
 
-Scripts resolve relative paths against the PowerShell location (`Resolve-Path` / `GetUnresolvedProviderPathFromPSPath`), not the process directory. Keep doing this when you pass paths to .NET file APIs.
+## The regression contract
 
-## .decObj format (layers, outer to inner)
+Every template has a spec in `examples/` that reproduces it. The tests regenerate each one and compare with `ExportComparer`, which masks ULIDs and GUIDs. The only allowed differences are `createdOnDate`/`modifiedDate`, plus, for the flow, the cleared recycle bin and the three `$id`s it renumbers. If you change a generator, these tests must stay green. If Studio's format changes, export a new template and update its example spec.
 
-1. **XML `<ExportDescription>`** wrapper: Name, Id, ParentFolderId/Path, ProjectId/Name, PlatformVersion (must start with `10.`), Size, and `<Data>`.
-2. `<Data>` holds base64 bytes: ASCII prefix `JsonStorage` (11 bytes) followed by a **zip** with one entry, also named `JsonStorage`.
-3. That entry is a JSON **store**: a dictionary keyed `"0"`, `"1"`, … whose entries look like `{ V: {...}, Id: n }`. `store["0"].V.topObject` points to the **ElementRegistration** entry. The other entries are `DataDeclaration` (an input or output variable) and `OutputScenario` (an outcome). They refer to each other with comma-separated id strings (`inputs`, `outputs`, `dataOutputs`). An empty list is written as `","`.
-4. The registration's `jsonConfigData` is a JSON string, the **form surface**. It uses Newtonsoft serialization with `$id`/`$type`/`$ref` (PreserveReferencesHandling.Objects). `RootContainer` holds FlexLayout containers whose `ChildrenInfo[].Child` are controls (`SilverTextBox`, `SilverTextArea`, `SilverButton`, …).
+Masking hides IDs, so tests that check cross-references (for example, how the case bundle links together) must compare the IDs themselves.
 
-## How New-FormV10 works (non-obvious parts)
+## .decObj format
 
-- **Template-driven:** the script never builds controls from scratch. It deep-copies controls from the template. The first layout that holds a textbox or textarea becomes the fields container, and the first that holds a button becomes the buttons container. A button whose `CssClass` contains `outline` is the "secondary" template; the others are "primary". Any template must contain a SilverTextBox, a SilverTextArea and a SilverButton.
-- **Tree operations live in an inline C# class (`DecisionsFormTree`).** PowerShell wraps function return values in PSObject, which breaks JavaScriptSerializer. `ResolveRefs` turns `$ref` stubs back into shared objects after parsing. `ToNewtonsoft` renumbers `$id` in serialization order and writes `$ref` again for repeated objects. `FormFont` is the one object every control shares: it is added to the shared set so copies keep pointing at it.
-- **IDs are fresh ULIDs** (Crockford base32, 26 chars) for the form, every control, every layout, `historyFolderID` and every declaration. The exception: a spec `"id"` reuses an existing form id, so importing the form again replaces the existing one.
-- **Studio quirks reproduced on purpose. Don't "fix" them without checking a real Studio export:**
-  - `requiredOnOutputs` / `optionalOnOutputs` are `string[]` or `null`, never comma-separated strings.
-  - Output declarations for text areas are always `isRequired='f'`, even when the control is required.
-  - A button with `validate:false` makes required fields optional on its outcome (Save Draft pattern). A button with `returnsData:false` has no output declarations.
-  - Fields with `input:true` become input declarations. The first one sets `anchorDataName`.
-- PowerShell pitfall noted in the code: assign arrays inside `if` branches, not through an if-expression. An if-expression unrolls a one-item array to a scalar.
+1. **XML `<ExportDescription>`**: Name, Id, ParentFolderId/Path, ProjectId/Name, PlatformVersion (`10.x`), Size, RelatedIds (flows: step IDs), `<Data>`.
+2. `<Data>` holds base64 **JsonStorage** bytes: ASCII `JsonStorage` (11 bytes) + a zip. The zip holds the `JsonStorage` JSON entry and, before it, child entries named `"1"`, `"2"`, …, which are nested JsonStorage stores or PNGs. The JSON references them as `{"BinaryStoredObjectId": n}`. When writing, build the zip on its own stream and prepend the prefix afterwards (`JsonStorage.Write`). `ZipArchive` records absolute offsets, so writing the prefix into the same stream corrupts the zip.
+3. The store JSON is a dictionary `"0"`, `"1"`, … of `{ "V": {...}, "Id": n }`. The main object is located differently per element type:
+   - **Forms:** `store["0"].V.topObject` points at the ElementRegistration entry.
+   - **Flows and data structures:** the main object *is* entry `"0"` (marked `_TOPOBJECT`). `ElementExport.RegistrationKey` handles both.
+   - Lists of other entries are comma-separated key strings (`inputs`, `outputs`, `dataOutputs`). An empty list is written as `","`.
+4. Forms and flows keep their designer graph in the registration's `jsonConfigData`. It's a JSON string in Newtonsoft `PreserveReferencesHandling.Objects` format (`$id`/`$type`/`$ref`).
+
+## Architecture (src/DecisionsGen.Core)
+
+- `Json/JsonTree`: parses JSON into `JObj` (ordered, reference-identity objects), `List<object?>`, `string`, `JsonNumber` (raw text) and `bool`. System.Text.Json nodes allow only one parent, which can't represent Newtonsoft's shared objects, so the code uses its own tree.
+- `Json/NewtonsoftRefs`:
+  - `Resolve` turns `$ref` stubs into shared instances.
+  - `Copy` is a memoized deep copy. It takes a set of objects to keep shared (the form font, the flow root, other steps) and handles cycles: a flow step's `wrappedStep.FlowStep` points back at the step.
+  - `ToNewtonsoft` renumbers `$id` in serialization order and writes `$ref` for repeat visits. It does this **only for objects that already carry `$id`**. Value wrappers such as `{"$valuetype":…}` and `{"$type":"System.Byte[]","$value":…}` must stay without one. A new object that should take part needs a `$id` key; any value works.
+- `Export/`: `DecObjFile` (XML wrapper), `JsonStorage` (prefix + zip), `ElementExport` (decoded store, registration, child stores, project-export file naming).
+- `Forms/`, `Flows/`, `DataStructures/`: one spec class and one generator each. Generators take an optional clock (tests use a fixed one) and throw `SpecException` with a message meant for the user. Shared helpers (`Gen`, `SpecJson`, `FolderRef`/`ProjectRef`, `GeneratedFile`) are in `SpecCommon.cs`.
+- `Inspect/`: `ExportComparer` (structural diff), `FormTree` and `FlowOutline` (the `tree` command), `DecObjExpander`.
+
+## Studio quirks reproduced on purpose
+
+Check a real Studio export before you change any of these.
+
+- **Forms:**
+  - `requiredOnOutputs`/`optionalOnOutputs` are string arrays or `null`, never comma-separated strings.
+  - Text-area output declarations are always `isRequired='f'`.
+  - Declarations are numbered inputs first, then each outcome's outputs followed by the outcome itself.
+- **Flows:**
+  - Start and End step IDs are GUIDs; Create Data step IDs are ULIDs.
+  - The Start step's outcome is `done` (lower case); a Create Data step's is `Done`.
+  - `steps` lists Start, then End, then the data steps.
+  - `recycledItems` from the template is cleared: it held a deleted step from Decisions' default flow template.
+  - `projectServiceUrl` is `restapi/{projectslug}/flows/{flowslug}`.
+- **Data structures:**
+  - The XML Id is `Namespace.Name`, and the Name is `Name   [Namespace]` with three spaces.
+  - Member stores come before the `JsonStorage` zip entry.
+- **Case structures:**
+  - The Entity Configuration folder carries its `EntityActionsFolderExtention` twice, inline (store entry named by `ExtensionData`) and as nested store `extension_data_value`. Both copies must match.
+  - States live in that folder and are named `[n] Name`.
 
 ## Layout
 
-- `scripts/`: all tools. `templates/`: Studio-exported v10 forms used as control templates. `specs/`: user specs.
-- `examples/`: `leave-request.json` and the `LeaveRequestForm.decObj` generated from it. That output is the reference for the regression check.
-- `output/`: generated and unpacked files. Git ignores this folder.
+- `templates/`: v10 Studio exports from the author's local dev project. `templates/CaseDataStructure/` is a folder because a case structure is four linked exports.
+- `examples/`: specs that reproduce the templates, plus `LeaveRequestForm.decObj`, which was generated by the original PowerShell version and is kept as a regression reference.
+- `specs/`: user specs. `output/` and `tools/` (from `dotnet publish`) are git-ignored.

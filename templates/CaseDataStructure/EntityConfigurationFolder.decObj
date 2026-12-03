@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExportDescription xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>CaseEntityTestA Configuration</Name>
+  <ParentFolderId>01M8WAJQGST7E0QRFAEKRV8387</ParentFolderId>
+  <ParentFolderPath>Projects/RFdev Decisions local dev testing/RFdev Decisions local dev testing/Data Structures</ParentFolderPath>
+  <TypeName>DecisionsFramework.ServiceLayer.Services.Folder.Folder</TypeName>
+  <ShortTypeName>Entity Configuration</ShortTypeName>
+  <Id>01M8WNKC09GT26ASYC9SEQC4A9</Id>
+  <ExportedBy>rfletcher@hsi.com</ExportedBy>
+  <ExportedOn>2026-12-02T17:46:16.8603656-07:00</ExportedOn>
+  <PlatformVersion>10.4.0.77190</PlatformVersion>
+  <StructureImport>false</StructureImport>
+  <DependsOnStructures>false</DependsOnStructures>
+  <Size>1325</Size>
+  <Data>SnNvblN0b3JhZ2VQSwMEFAAACAgAyI2CXbdCuPZ6AQAApwEAAAEAAAAx8yrOzwsuyS9KTE8N8GZmEWFg4OBgONHbFPt389dTKowMDCeBmJuBgQFJYc6EQP9DBiKt/09der7sJY+g4sPEMtdEo4BpkvPO3Fm3ZGHZkrcXWt/sv9y0yCX+1pzb7+fMu2O7KGOH+077uE0/k+qsn+o4O3fNjdGtkDprIbVIwivRZe2ZCPH3HwJf83Ye7NiqFBOZeHvFln9fg3qzIxufzRebct3ix+ymZpkt8r1OXlUtQl3M1zxuZ0hoZqzRU+ETO7taJJUpNyzfoTdEWfWQRvb2Cbskrr/LjDn4Tkbv9aYC+fc6EtpXZm04dGBl+DO1iZub1j+56fnmjsmcuzbLORcH7vB63KJqc/735Q319z+/uFhxkvfdptWvM3YmNavWp+zNKHhWV/orPdn7gnXgIeeLTf/E2uZs+1K6c4mESsSKmCO3+2dpxx/ITKxQ1Vm9/a3gC4NZFlPK7joyMLIxBHgzMhkz4A5OVIASC6xsICFGILQE0r6MIB4AUEsDBBQAAAgIAMiNgl2kRBFN4gIAAO0GAAALAAAASnNvblN0b3JhZ2WsVdtu4jAQ/RWUZ5RNgBaoVGkhCYVSLiURFU/IJAN4G2xkO7RR1X/fcRLS0rtWy0OiOT4+nozPDE+GZVw8GXP9WAaT6aR77TmBcWFVMVxMvXFn5BkXhgshlZQz2RNkBw9c3Js+iAMN4YakII6BNHs8jjDOX9XK+33VyhyEhi5ty2yYlmlVK04Sq0TAJYNECRJXK9NkFdNwCGnA74FdsiSOjaoBjwqY3rqMiCLLA4kT0HkPoizfLmVEpL7iAqLJ6g+ESi/Yz1WDRDvKqERtXJxTeJiwOMWvWqMoieOAbKSLiohogKXOlsaRAObyMVd9cgAfwkRQVe4R4ZYeIHoTogbmY5yd1VrNZrtmlT/khIR1Yca5KvaExREfqIcCUCjq6lisY1DhFsTvraRmyHcv6xNWnHdeb9ftVt2yrVbLPp4HTKFifg0DF1mWPWrdda5vr/yg6Vm3s17HG87mrXqrWbLHeEXIdIgELwMCkKpTcThb002CxcPSI3mdiXZhSw6UiyDdw8cGcUHSDTNzqU6od8vTqHeiVEq/5DseOlb7Kqidd/yF0/a9W6fRaZe8icCHppaITqb4ivyg98mjlaZEbZExFVybRP6a9SI4vFi1EvOQxBWNKSwAZZsfMLR/Kr4SSaidLH99V8Qtkf4e9dYUIu3I4u41nKzyusgjRqMIWBFQhmagagpiR2WWDC4ovSCX+6xrlnkpjnzpRVQ5fJ+WwNFuvVOen0oFuxNwx6MswU+teCR85USWV+gGDhDr7kBInmSgu7SwZ98eOTP3rrEY9nu19nl/XLf6mr/lDwMWCIDiY2WyGgFLSudo/60JThFccwHzLHuziCbss8b0jkMlnwC1qjEofOk97rlQZBXnp+IcyQYNvmuvRuaXM/KnLZAloeP/PDFf9UNm4VI8MzAChX3NN3Z9PWxPu7FjL8bu0Bl683nz2m72G+X0+L5rc96rnP7tX+XLO7bee764uNrz818BBgBQSwECMwAUAAAICADIjYJdt0K49noBAACnAQAAAQAAAAAAAAAAAAAAAAAAAAAAMVBLAQIzABQAAAgIAMiNgl2kRBFN4gIAAO0GAAALAAAAAAAAAAAAAAAAAJkBAABKc29uU3RvcmFnZVBLBQYAAAAAAgACAGgAAACkBAAAAAA=</Data>
+  <RequiresApproval>false</RequiresApproval>
+  <OverridingImport>false</OverridingImport>
+  <ImportOrder>305</ImportOrder>
+  <ModifiedOn>2026-12-02T17:41:48.81</ModifiedOn>
+  <BehaviorTypeName>DecisionsFramework.Design.EntityActions.EntityActionsFolderBehavior</BehaviorTypeName>
+  <AllTagsData />
+  <TagData />
+  <ModuleDependencies />
+  <ProjectDependencies />
+  <ProjectId>01M8WAH1MCRDW4YKHF296HN30H</ProjectId>
+  <ProjectName>RFdev Decisions local dev testing</ProjectName>
+</ExportDescription>

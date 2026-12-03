@@ -1,0 +1,10 @@
+﻿{
+  "name": "DataBaseStructureTestA",
+  "namespace": "RFdevDecisionslocaldevtesting",
+  "fields": [
+    { "name": "FirstName" },
+    { "name": "LastName" },
+    { "name": "HireDate", "type": "datetime" },
+    { "name": "PhoneNumber" }
+  ]
+}

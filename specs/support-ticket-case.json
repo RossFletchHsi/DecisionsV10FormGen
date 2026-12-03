@@ -1,0 +1,17 @@
+﻿{
+  "name": "SupportTicket",
+  "fields": [
+    { "name": "Title", "required": true },
+    { "name": "Description" },
+    { "name": "OpenedOn", "type": "datetime" }
+  ],
+  "case": {
+    "prefix": "TK",
+    "prefixLength": 6,
+    "states": [
+      { "name": "Open", "start": true },
+      { "name": "In Progress" },
+      { "name": "Resolved", "closed": true }
+    ]
+  }
+}

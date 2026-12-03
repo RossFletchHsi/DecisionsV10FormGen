@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExportDescription xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>[1] Started</Name>
+  <ParentFolderId>01M8WNKC09GT26ASYC9SEQC4A9</ParentFolderId>
+  <ParentFolderPath>Projects/RFdev Decisions local dev testing/RFdev Decisions local dev testing/Data Structures/CaseEntityTestA Configuration</ParentFolderPath>
+  <TypeName>DecisionsFramework.ServiceLayer.Services.Folder.ExpectedFolderState</TypeName>
+  <ShortTypeName>Expected Folder State</ShortTypeName>
+  <Id>01M8WNKCNDF1VSTAQ5Z9NNZQFA</Id>
+  <ExportedBy>rfletcher@hsi.com</ExportedBy>
+  <ExportedOn>2026-12-02T17:46:16.8552213-07:00</ExportedOn>
+  <PlatformVersion>10.4.0.77190</PlatformVersion>
+  <StructureImport>false</StructureImport>
+  <DependsOnStructures>false</DependsOnStructures>
+  <Size>536</Size>
+  <Data>SnNvblN0b3JhZ2VQSwMEFAAACAgAyI2CXeQ8zTyVAQAAxwIAAAsAAABKc29uU3RvcmFnZXyQb0vrMBTGv0rJ61LS/XHrYGBtO5l/2o2WiYpITc5cMEtGkuodsu9+z1ydci+aF6W/J8855zl5J5SM3sli/3msillxdpElFRlRH/F2luXxdUZGJAUmrNDKTky9hjdtXoISzKtgcFVvwXyCDSZacuTszwaYA37A0tUOfO//Jr63ALOXxiENegENqO8ljXSNgbGCxpla+t6seZKCXcK20i+gxqqRkvhEcIxFw+vhTX6Z5OkkXJRVPO/fRXl+N5/E6NAGR6MpxP+aMd0oN+UWBeRno5vNkZjUFvhHShSWqFhXG/eP4CDH2Mjl/hI4qlzn2sXWimeFukNlJTgH1RbVfC2UsLiG02Yh4K1QctvegXLCbQ/vM02/7UKj86pzEpe3SVRm86QXR0d3O/8+fPC+MjADGI0XKj2kPelG3XDYpSGNesMBxYOmteZiKYD/5mkbne0TmqUEx1ZgTldWBEyvv/X40VAbthKvwD+3b7Gd2e93hoNB1KHHg54UsM2xoqVC/WQXNuPCJXpzeMWdT6ZYS3e7vwIMAFBLAQIzABQAAAgIAMiNgl3kPM08lQEAAMcCAAALAAAAAAAAAAAAAAAAAAAAAABKc29uU3RvcmFnZVBLBQYAAAAAAQABADkAAAC+AQAAAAA=</Data>
+  <RequiresApproval>false</RequiresApproval>
+  <OverridingImport>false</OverridingImport>
+  <ImportOrder>400</ImportOrder>
+  <ModifiedOn>2026-12-02T17:41:49.487</ModifiedOn>
+  <TagData />
+  <ModuleDependencies />
+  <ProjectDependencies />
+  <ProjectId>01M8WAH1MCRDW4YKHF296HN30H</ProjectId>
+  <ProjectName>RFdev Decisions local dev testing</ProjectName>
+</ExportDescription>

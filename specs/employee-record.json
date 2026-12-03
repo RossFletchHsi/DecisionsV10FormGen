@@ -1,0 +1,11 @@
+﻿{
+  "name": "EmployeeRecord",
+  "fields": [
+    { "name": "FirstName", "required": true },
+    { "name": "LastName", "required": true },
+    { "name": "HireDate", "type": "datetime" },
+    { "name": "Salary", "type": "decimal" },
+    { "name": "IsActive", "type": "bool" },
+    { "name": "Skills", "isList": true }
+  ]
+}
